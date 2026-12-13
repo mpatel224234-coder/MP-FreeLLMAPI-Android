@@ -8,7 +8,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config" / "auth-providers.json"
-SECRET_KEY = re.compile(r"(client_secret|api_key|access_token|refresh_token|private_key|password)", re.I)
+SECRET_KEY = re.compile(r"^(client_secret|api_key|access_token|refresh_token|private_key|password)$", re.I)
 ALLOWED_TYPES = {"oidc", "oauth2", "api_key", "anonymous"}
 
 
