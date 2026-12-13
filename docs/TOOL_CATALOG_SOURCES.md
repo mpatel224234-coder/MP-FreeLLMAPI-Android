@@ -58,9 +58,9 @@ Every imported entry should record:
 
 ## Initial implementation milestones
 
-1. Build a normalized catalog importer for the discovery sources above.
-2. Deduplicate by canonical URL and provider identifier.
-3. Add a review queue for auth, pricing, terms and privacy.
+1. ~~Build a normalized catalog importer.~~ Implemented as `scripts/normalize_catalog.py`.
+2. ~~Deduplicate by canonical URL and provider identifier.~~ Canonical URL and fallback name/category deduplication implemented.
+3. Add a human review queue for auth, pricing, terms and privacy.
 4. Implement adapters only for verified, documented integrations.
 5. Expose compatible tools through an MCP gateway with per-tool permissions.
 6. Add automated health checks that respect provider rate limits.
@@ -68,7 +68,8 @@ Every imported entry should record:
 ## Status
 
 - Discovery source list: seeded
-- Full directory import: not yet run
+- Full directory import: workflow configured; execution pending
+- Normalized review queue: implemented; generated after imports
 - Per-entry verification: not yet run
 - Tool adapters: not yet implemented
 - MCP gateway: not yet implemented
