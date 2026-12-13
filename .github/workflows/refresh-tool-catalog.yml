@@ -7,6 +7,12 @@ on:
       - 'catalog/**'
       - 'scripts/**'
       - 'tests/**'
+      - 'backend/**'
+      - 'app/**'
+      - 'config/**'
+      - 'schemas/**'
+      - 'README.md'
+      - 'requirements.txt'
       - '.github/workflows/refresh-tool-catalog.yml'
   workflow_dispatch:
   schedule:
