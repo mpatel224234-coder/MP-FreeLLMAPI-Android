@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Import attributed public API discovery snapshots into this repository.
-
-The importer deliberately labels imported community listings as unverified
-candidates. It does not probe endpoints, bypass authentication, or create
-working adapters. Run from repository root.
-"""
+"""Import attributed public API discovery snapshots; never treats imports as verified."""
 import json
 import pathlib
 import urllib.request
@@ -27,8 +22,23 @@ SOURCES = [
     },
 ]
 
+def extract_records(data):
+    """Accept common directory export shapes without assuming every JSON is a list."""
+    if isinstance(data, list):
+        return data
+    if isinstance(data, dict):
+        for key in ("apis", "entries", "items", "tools", "results", "data"):
+            value = data.get(key)
+            if isinstance(value, list):
+                return value
+            if isinstance(value, dict):
+                nested = extract_records(value)
+                if nested:
+                    return nested
+    return []
+
 def fetch_json(url):
-    request = urllib.request.Request(url, headers={"User-Agent": "UniversalToolsCatalog/0.1"})
+    request = urllib.request.Request(url, headers={"User-Agent": "UniversalToolsCatalog/0.2"})
     with urllib.request.urlopen(request, timeout=45) as response:
         return json.load(response)
 
@@ -43,7 +53,7 @@ def main():
         data = fetch_json(source["url"])
         path = OUT / source["file"]
         path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        if isinstance(data, list):\n            records = data\n        elif isinstance(data, dict):\n            records = data.get("apis", data.get("entries", []))\n        else:\n            records = []\n        count = len(records) if isinstance(records, list) else 0
+        count = len(extract_records(data))
         manifest["sources"].append({
             **source,
             "imported_file": str(path.relative_to(ROOT)),
