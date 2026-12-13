@@ -18,6 +18,8 @@ jobs:
           python-version: "3.12"
       - name: Import attributed public API snapshots
         run: python scripts/import_catalog_sources.py
+      - name: Validate seed catalog
+        run: python scripts/validate_catalog.py
       - name: Commit catalog updates
         run: |
           if git diff --quiet; then
