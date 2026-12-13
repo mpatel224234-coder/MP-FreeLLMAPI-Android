@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "status": "configuration-scaffold-not-live",
+  "security_notice": "Contains provider metadata only. Never put client secrets, API keys, access tokens, refresh tokens, or private keys in this file.",
+  "providers": [
+    {
+      "id": "google-sign-in",
+      "name": "Google Sign-In",
+      "connection_type": "oidc",
+      "purpose": "hub_identity",
+      "authorization_endpoint": "https://accounts.google.com/o/oauth2/v2/auth",
+      "token_endpoint": "https://oauth2.googleapis.com/token",
+      "issuer": "https://accounts.google.com",
+      "scopes": ["openid", "email", "profile"],
+      "pkce_required": true,
+      "client_secret_required": false,
+      "status": "requires-developer-console-client-id-and-registered-redirect-uri"
+    },
+    {
+      "id": "gemini-api",
+      "name": "Google Gemini API",
+      "connection_type": "api_key",
+      "purpose": "model_provider",
+      "documentation_url": "https://ai.google.dev/gemini-api/docs",
+      "status": "requires-user-provided-key-and-server-side-encrypted-storage",
+      "note": "Gemini API key authentication is not OAuth and is not granted by Google Sign-In."
+    },
+    {
+      "id": "github-oauth",
+      "name": "GitHub",
+      "connection_type": "oauth2",
+      "purpose": "optional_tool_provider",
+      "authorization_endpoint": "https://github.com/login/oauth/authorize",
+      "token_endpoint": "https://github.com/login/oauth/access_token",
+      "scopes": [],
+      "pkce_required": true,
+      "client_secret_required": true,
+      "status": "requires-github-oauth-app-registration-and-server-side-secret"
+    }
+  ]
+}
