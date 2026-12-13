@@ -35,6 +35,14 @@ Or use GitHub Actions → **Refresh public tool catalog** → **Run workflow**. 
 
 The importer writes attributed source snapshots to `catalog/imports/`. CI validates the seed catalog before committing refreshed snapshots. It intentionally does not probe arbitrary endpoints or turn directory entries into executable tools.
 
+## Authorization foundation
+
+- `docs/AUTHORIZATION_ARCHITECTURE.md`: planned Hub identity, per-provider OAuth/API-key flows, security controls, and API contract.
+- `config/auth-providers.json`: non-secret provider metadata scaffold (Google OIDC identity, Gemini API-key auth, optional GitHub OAuth).
+- `schemas/user-connection.schema.json`: connection-status metadata schema; credential material is explicitly excluded.
+
+These are architecture/configuration foundations only. No OAuth callback server, Android sign-in screen, token vault, or live provider connection is implemented yet. Google Sign-In does not automatically authorize Gemini or other providers.
+
 ## Planned implementation
 
 1. ~~Normalize and deduplicate imported listings.~~ Implemented in `scripts/normalize_catalog.py`.
