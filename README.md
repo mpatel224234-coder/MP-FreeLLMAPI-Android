@@ -60,3 +60,52 @@ Never commit API keys, OAuth client secrets, access tokens, cookies, or session 
 ## Attribution
 
 The initial discovery seed is adapted from the MIT-licensed [BM804/free-public-apis](https://github.com/BM804/free-public-apis) curated catalog. Imported community snapshots retain their upstream source and license metadata. Individual API names, services, and data remain subject to their providers' terms.
+
+## Run the local Hub preview
+
+Requires Python 3.10+; the preview backend uses only the Python standard library.
+
+```bash
+python -m backend.server
+```
+
+Open `http://127.0.0.1:8080` on the same computer. The development server binds to localhost by default and must not be exposed directly to the public internet.
+
+### Enable Gemini chat locally
+
+Set the API key as an environment variable in the same terminal session before starting the server. Never paste it into the web page, source code, GitHub, or chat.
+
+PowerShell:
+
+```powershell
+$env:GEMINI_API_KEY = "YOUR_KEY"
+$env:GEMINI_MODEL = "gemini-2.5-flash"
+python -m backend.server
+```
+
+macOS/Linux:
+
+```bash
+export GEMINI_API_KEY="YOUR_KEY"
+export GEMINI_MODEL="gemini-2.5-flash"
+python -m backend.server
+```
+
+The backend proxies requests to Gemini so the browser never receives the key. The model name can be overridden using `GEMINI_MODEL`. Provider availability, API billing, and quotas remain subject to the Google AI Studio project.
+
+### Run tests
+
+```bash
+python -m unittest discover -s tests -v
+python scripts/validate_auth_config.py
+python scripts/validate_catalog.py
+```
+
+## What is not live yet
+
+- Google OAuth callback, authorization-code exchange, ID-token verification, and Hub user sessions.
+- Persistent encrypted token vault and account database.
+- Multi-provider OAuth connectors and a production MCP gateway.
+- Hosted HTTPS deployment and Android APK packaging.
+
+The Google authorization endpoint currently generates a PKCE authorization URL only; it is not a completed sign-in implementation. The in-memory OAuth transaction store is for development/testing and is not suitable for production or multiple server workers.
