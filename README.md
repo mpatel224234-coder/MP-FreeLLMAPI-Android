@@ -5,8 +5,10 @@ An Android-friendly project to evolve FreeLLMAPI into a broader, searchable cata
 ## Current repository status
 
 - `docs/TOOL_CATALOG_SOURCES.md`: discovery sources and integration rules.
-- `catalog/seed.json`: 46 initial no-auth API candidates adapted from the BM804 curated directory.
+- `catalog/seed.json`: 47 initial API discovery candidates adapted from the BM804 curated directory (not live-verified).
 - `scripts/import_catalog_sources.py`: imports attributed API directory snapshots.
+- `catalog/catalog.schema.json`: machine-readable catalog structure.
+- `scripts/validate_catalog.py`: checks catalog structure, IDs, URLs, enums, and safe adapter status.
 - `.github/workflows/refresh-tool-catalog.yml`: weekly scheduled catalog refresh and manual workflow trigger.
 
 **Important:** A catalog entry is not automatically a working integration. The seed records candidate services and documentation links; it does not claim that endpoints have been live-tested, are suitable for every region, or are all AI tools. Some entries are data APIs rather than AI services. Imported community listings may require authentication or have paid plans.
@@ -26,11 +28,12 @@ Run locally:
 
 ```bash
 python scripts/import_catalog_sources.py
+python scripts/validate_catalog.py
 ```
 
 Or use GitHub Actions → **Refresh public tool catalog** → **Run workflow**. The scheduled workflow runs weekly. GitHub Actions must be enabled for the repository.
 
-The importer writes attributed source snapshots to `catalog/imports/`. It intentionally does not probe arbitrary endpoints or turn directory entries into executable tools.
+The importer writes attributed source snapshots to `catalog/imports/`. CI validates the seed catalog before committing refreshed snapshots. It intentionally does not probe arbitrary endpoints or turn directory entries into executable tools.
 
 ## Planned implementation
 
