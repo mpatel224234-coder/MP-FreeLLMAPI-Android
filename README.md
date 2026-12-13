@@ -37,7 +37,7 @@ The importer writes attributed source snapshots to `catalog/imports/`. CI valida
 
 ## Planned implementation
 
-1. Normalize and deduplicate imported listings.
+1. ~~Normalize and deduplicate imported listings.~~ Implemented in `scripts/normalize_catalog.py`.
 2. Review pricing, authentication, rate limits, terms, privacy, and regional availability.
 3. Build adapters only for documented and authorized APIs.
 4. Add a permissioned MCP gateway for compatible AI clients.
