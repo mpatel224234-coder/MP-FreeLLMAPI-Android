@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hub user provider connection metadata",
+  "type": "object",
+  "required": ["user_id", "provider_id", "connection_type", "status", "created_at"],
+  "additionalProperties": false,
+  "properties": {
+    "user_id": { "type": "string", "minLength": 1 },
+    "provider_id": { "type": "string", "minLength": 1 },
+    "connection_type": { "enum": ["oidc", "oauth2", "api_key", "anonymous"] },
+    "status": { "enum": ["pending", "connected", "expired", "revoked", "error"] },
+    "granted_scopes": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": ["string", "null"], "format": "date-time" },
+    "last_validated_at": { "type": ["string", "null"], "format": "date-time" }
+  },
+  "description": "Metadata only. Credential material must live in a separate encrypted secret store and must never be serialized into this object."
+}
