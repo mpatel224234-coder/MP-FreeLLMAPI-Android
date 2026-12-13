@@ -43,7 +43,7 @@ def main():
         data = fetch_json(source["url"])
         path = OUT / source["file"]
         path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        count = len(data.get("apis", data.get("entries", data if isinstance(data, list) else [])))
+        if isinstance(data, list):\n            records = data\n        elif isinstance(data, dict):\n            records = data.get("apis", data.get("entries", []))\n        else:\n            records = []\n        count = len(records) if isinstance(records, list) else 0
         manifest["sources"].append({
             **source,
             "imported_file": str(path.relative_to(ROOT)),
