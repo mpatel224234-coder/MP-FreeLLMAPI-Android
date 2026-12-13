@@ -1,0 +1,24 @@
+{
+  "generated_at": "2026-12-13T17:40:24.745016+00:00",
+  "notice": "Imported discovery data only. Entries are not automatically executable or verified as free.",
+  "sources": [
+    {
+      "name": "BM804/free-public-apis curated catalog",
+      "url": "https://raw.githubusercontent.com/BM804/free-public-apis/main/docs/data/apis.json",
+      "file": "bm804-curated.json",
+      "license": "MIT",
+      "imported_file": "catalog/imports/bm804-curated.json",
+      "record_count": 76,
+      "status": "imported-unverified"
+    },
+    {
+      "name": "BM804/free-public-apis community snapshot",
+      "url": "https://raw.githubusercontent.com/BM804/free-public-apis/main/docs/data/community-apis.json",
+      "file": "public-apis-community.json",
+      "license": "MIT; upstream public-apis attribution retained by source",
+      "imported_file": "catalog/imports/public-apis-community.json",
+      "record_count": 2135,
+      "status": "imported-unverified"
+    }
+  ]
+}
