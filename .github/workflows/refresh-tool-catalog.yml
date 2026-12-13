@@ -33,12 +33,12 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Commit catalog updates
         run: |
-          if git diff --quiet; then
+          git add catalog/imports catalog/discovered.json
+          if git diff --cached --quiet; then
             echo "No catalog changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add catalog/imports catalog/discovered.json
           git commit -m "Refresh public API discovery catalog"
           git push
