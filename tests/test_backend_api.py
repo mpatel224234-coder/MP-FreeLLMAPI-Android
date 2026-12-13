@@ -73,6 +73,19 @@ class BackendApiTests(unittest.TestCase):
         self.assertNotIn("never-return-this", body.decode())
         self.assertIn("key=never-return-this", mocked.call_args.args[0].full_url)
 
+
+    def test_catalog_endpoint_returns_safe_discovery_records(self):
+        status, headers, body = call("/api/catalog")
+        self.assertEqual(status, "200 OK")
+        self.assertEqual(headers["Content-Type"], "application/json; charset=utf-8")
+        payload = json.loads(body)
+        self.assertGreater(payload["count"], 0)
+        self.assertEqual(payload["count"], len(payload["tools"]))
+        first = payload["tools"][0]
+        self.assertIn("name", first)
+        self.assertIn("verification_status", first)
+        self.assertNotIn("source_record", first)
+
     def test_unknown_route_and_wrong_method(self):
         self.assertEqual(call("/missing")[0], "404 Not Found")
         self.assertEqual(call("/api/health", "POST")[0], "405 Method Not Allowed")
