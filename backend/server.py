@@ -112,6 +112,34 @@ def application(environ, start_response):
             "google_sign_in_configured": bool(os.environ.get("GOOGLE_OAUTH_CLIENT_ID") and os.environ.get("GOOGLE_OAUTH_REDIRECT_URI"))
         })
 
+    if path == "/api/catalog":
+        catalog_path = ROOT / "catalog" / "discovered.json"
+        try:
+            catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+            tools = catalog.get("tools", [])
+            public_tools = []
+            for item in tools:
+                record = item.get("source_record", {})
+                public_tools.append({
+                    "id": item.get("id", ""),
+                    "name": item.get("name", ""),
+                    "category": item.get("category", "Other"),
+                    "description": item.get("description", ""),
+                    "auth_type": item.get("auth_type", "unknown"),
+                    "pricing_type": item.get("pricing_type", "unknown-needs-verification"),
+                    "verification_status": item.get("verification_status", "imported-unverified"),
+                    "documentation_url": item.get("documentation_url") or record.get("docs_url") or item.get("official_url", ""),
+                    "terms_url": item.get("terms_or_limits_url") or record.get("pricing_or_limits_url", ""),
+                    "executable_adapter": bool(item.get("executable_adapter", False))
+                })
+            return _json(start_response, "200 OK", {
+                "count": len(public_tools),
+                "notice": catalog.get("notice", "Catalog entries require verification."),
+                "tools": public_tools
+            })
+        except (OSError, ValueError, TypeError):
+            return _json(start_response, "500 Internal Server Error", {"error": "catalog_unavailable"})
+
     if path == "/api/providers":
         data = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
         public = [{"id": item["id"], "name": item["name"],
