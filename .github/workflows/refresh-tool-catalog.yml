@@ -20,6 +20,10 @@ jobs:
         run: python scripts/import_catalog_sources.py
       - name: Validate seed catalog
         run: python scripts/validate_catalog.py
+      - name: Normalize imported catalog
+        run: python scripts/normalize_catalog.py
+      - name: Run catalog unit tests
+        run: python -m unittest discover -s tests -v
       - name: Commit catalog updates
         run: |
           if git diff --quiet; then
