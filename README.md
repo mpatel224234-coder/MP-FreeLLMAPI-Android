@@ -1,6 +1,6 @@
-# MP-FreeLLMAPI-Android — Universal Tools Hub
+# MP AI Hub — Universal AI Tools Web Hub
 
-An Android-friendly project to evolve FreeLLMAPI into a broader, searchable catalog of free and open tool integrations, with a future MCP gateway for compatible AI assistants.
+An mobile-friendly web project to evolve FreeLLMAPI into a broader, searchable catalog of free and open tool integrations, with a web-first dashboard, server-side provider connectors, and a future MCP gateway for compatible AI assistants.
 
 ## Current repository status
 
@@ -51,7 +51,7 @@ These are architecture/configuration foundations only. No OAuth callback server,
 4. Add a permissioned MCP gateway for compatible AI clients.
 5. Add encrypted user credential storage only for services that require a user-authorized key or OAuth grant.
 6. Add health checks that respect rate limits and provider policies.
-7. Build Android UI and packaging after the backend and integration layer are tested.
+7. Deploy the HTML dashboard and secured backend over HTTPS after production hardening.
 
 ## Security
 
@@ -106,6 +106,6 @@ python scripts/validate_catalog.py
 - Google OAuth callback, authorization-code exchange, ID-token verification, and Hub user sessions.
 - Persistent encrypted token vault and account database.
 - Multi-provider OAuth connectors and a production MCP gateway.
-- Hosted HTTPS deployment and Android APK packaging.
+- Hosted HTTPS deployment and production hosting and deployment.
 
 The Google authorization endpoint currently generates a PKCE authorization URL only; it is not a completed sign-in implementation. The in-memory OAuth transaction store is for development/testing and is not suitable for production or multiple server workers.
