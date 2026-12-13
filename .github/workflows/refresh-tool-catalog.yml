@@ -1,6 +1,13 @@
 name: Refresh public tool catalog
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'catalog/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/refresh-tool-catalog.yml'
   workflow_dispatch:
   schedule:
     - cron: "23 3 * * 1"
