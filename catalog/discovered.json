@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T18:03:19.155572+00:00",
+  "generated_at": "2026-12-14T19:46:58.987275+00:00",
   "notice": "Imported, deduplicated review queue. Auth, price, endpoint behavior, terms and privacy are unverified. No adapters are executable.",
   "input_record_count": 2211,
   "unique_candidate_count": 2206,
